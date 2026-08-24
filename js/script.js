@@ -258,53 +258,7 @@ clients.forEach(({ src, alt }) => {
   div.appendChild(img);
   grid.appendChild(div);
 });
-
-
-  // function showTab(name, btnEl) {
-  //   document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
-  //   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  //   document.getElementById('tab-' + name).style.display = 'flex';
-  //   btnEl.classList.add('active');
-  // }
-
-  // ── Form submit ──
-  // function submitForm(e) {
-  //   e.preventDefault();
-
-  //   const form = e.target;
-  //   const btn = form.querySelector('.form-submit');
-
-  //   const nome = form.querySelector('#nome').value.trim();
-  //   const empresa = form.querySelector('#empresa').value.trim();
-  //   const telefone = form.querySelector('#telefone').value.trim();
-  //   const email = form.querySelector('#email').value.trim();
-  //   const mensagem = form.querySelector('#mensagem').value.trim();
-
-  //   const assunto = 'Novo contato pelo formulário do site - BSS Projetos';
-  //   const corpo = [
-  //     'Você recebeu um novo contato realizado pelo formulário do site.',
-  //     '',
-  //     `Nome: ${nome || 'Não informado'}`,
-  //     `Empresa: ${empresa || 'Não informada'}`,
-  //     `Telefone: ${telefone || 'Não informado'}`,
-  //     `E-mail: ${email || 'Não informado'}`,
-  //     `Mensagem: ${mensagem || 'Sem mensagem adicional.'}`,
-  //     '',
-  //     `Enviado em: ${new Date().toLocaleString('pt-BR')}`
-  //   ].join('\n');
-
-  //   window.location.href = `mailto:${contactInfo.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
-
-  //   btn.textContent = '✓ Mensagem Pronta para Envio';
-  //   btn.style.background = '#25a244';
-
-  //   setTimeout(() => {
-  //     btn.textContent = 'Solicitar Proposta →';
-  //     btn.style.background = '';
-  //     form.reset();
-  //   }, 3000);
-  // }
-
+ 
   async function submitForm(e) {
   e.preventDefault();
 

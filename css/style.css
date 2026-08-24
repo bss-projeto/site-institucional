@@ -450,6 +450,7 @@
     cursor: pointer;
   }
   .case-card:first-child { grid-column: span 2; aspect-ratio: 16/9; }
+  .case-card:nth-child(2) { aspect-ratio: auto; }
   .case-bg {
     position: absolute; inset: 0;
     transition: transform .5s;
@@ -703,31 +704,6 @@
     transform: scale(1.02);
   }
 }
-  /*
-  .clients { background: var(--steel); }
-  .clients-tabs {
-    display: flex; gap: 0; margin-top: 48px; margin-bottom: 40px;
-    border-bottom: 2px solid rgba(255,255,255,.1);
-  }
-  .tab-btn {
-    font-family: var(--font-display); font-size: 13px; font-weight: 700;
-    letter-spacing: .1em; text-transform: uppercase;
-    background: none; border: none; color: var(--smoke);
-    padding: 12px 24px; cursor: pointer; transition: .2s;
-    border-bottom: 2px solid transparent; margin-bottom: -2px;
-  }
-  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
-  .tab-btn:hover { color: var(--white); }
-  .clients-logos {
-    display: flex; flex-wrap: wrap; gap: 2px;
-  }
-  .client-logo {
-    background: rgba(255,255,255,.05); padding: 20px 32px;
-    font-family: var(--font-display); font-size: 14px; font-weight: 700;
-    letter-spacing: .06em; text-transform: uppercase; color: var(--pale);
-    transition: .2s; min-width: 160px; text-align: center;
-  }
-  .client-logo:hover { background: rgba(232,97,26,.1); color: var(--white); } */
 
   /* ─── CONTATO ─── */
   .contact-grid {
@@ -884,6 +860,7 @@
     .about-grid .section-title { font-size: clamp(28px, 8vw, 36px); margin-bottom: 16px; }
     .about-grid .section-body { font-size: 15px; line-height: 1.8; }
     .cases-grid { grid-template-columns: 1fr; }
+    .case-card { aspect-ratio: 4/3; }
     .case-card:first-child { grid-column: auto; aspect-ratio: 4/3; }
     .case-card:first-child .case-title { font-size: 20px; }
     .solutions-grid { grid-template-columns: 1fr; }
