@@ -180,9 +180,9 @@
     <h2 class="section-title reveal">Projetos que Definem<br>nossa Experiência</h2>
     <div class="cases-grid reveal">
       <div class="case-card">
-        <div class="case-bg case-bg-1"></div>
+        <div class="case-bg case-bg-1"><img class="case-image" src="assets/img/armazem_acucar.jpeg" alt="Armazém de açúcar"></div>
         <div class="case-overlay"></div>
-        <div class="case-arrow">→</div>
+        <button class="case-arrow" type="button" aria-label="Ampliar imagem do armazém de açúcar">→</button>
         <div class="case-content">
           <span class="case-tag">Setor Sucroenergético</span>
           <div class="case-title">Engenharia Completa para Armazém de Açúcar</div>
@@ -190,9 +190,9 @@
         </div>
       </div>
       <div class="case-card">
-        <div class="case-bg case-bg-2"></div>
+        <div class="case-bg case-bg-2"><img class="case-image" src="assets/img/silo.jpeg" alt="Silo vertical de milho"></div>
         <div class="case-overlay"></div>
-        <div class="case-arrow">→</div>
+        <button class="case-arrow" type="button" aria-label="Ampliar imagem do silo vertical">→</button>
         <div class="case-content">
           <span class="case-tag">Armazenagem de Grãos</span>
           <div class="case-title">Silo Vertical de 23.000 t de Milho</div>
@@ -200,9 +200,9 @@
         </div>
       </div>
       <div class="case-card">
-        <div class="case-bg case-bg-3"></div>
+        <div class="case-bg case-bg-3"><img class="case-image" src="assets/img/planta_quimica.jpeg" alt="Planta química industrial"></div>
         <div class="case-overlay"></div>
-        <div class="case-arrow">→</div>
+        <button class="case-arrow" type="button" aria-label="Ampliar imagem da planta química">→</button>
         <div class="case-content">
           <span class="case-tag">Indústria Química</span>
           <div class="case-title">Planta para Transferência de Ácidos</div>
@@ -210,9 +210,9 @@
         </div>
       </div>
       <div class="case-card">
-        <div class="case-bg case-bg-4"></div>
+        <div class="case-bg case-bg-4"><img class="case-image" src="assets/img/planta_moagem.jpeg" alt="Área de moagem de cana"></div>
         <div class="case-overlay"></div>
-        <div class="case-arrow">→</div>
+        <button class="case-arrow" type="button" aria-label="Ampliar imagem da área de moagem">→</button>
         <div class="case-content">
           <span class="case-tag">Usina de Cana</span>
           <div class="case-title">Engenharia Civil para Área de Moagem</div>
@@ -220,9 +220,9 @@
         </div>
       </div>
       <div class="case-card">
-        <div class="case-bg case-bg-5"></div>
+        <div class="case-bg case-bg-5"><img class="case-image" src="assets/img/arabia_saudita.jpeg" alt="Projeto industrial na Arábia Saudita"></div>
         <div class="case-overlay"></div>
-        <div class="case-arrow">→</div>
+        <button class="case-arrow" type="button" aria-label="Ampliar imagem do projeto na Arábia Saudita">→</button>
         <div class="case-content">
           <span class="case-tag">🌍 Projeto Internacional</span>
           <div class="case-title">Projeto na Arábia Saudita</div>
@@ -232,6 +232,14 @@
     </div>
   </div>
 </section>
+
+<div class="case-image-modal" id="case-image-modal" aria-hidden="true">
+  <div class="case-image-modal-backdrop" data-close-case-image></div>
+  <div class="case-image-modal-dialog" role="dialog" aria-modal="true" aria-label="Imagem ampliada do case">
+    <button class="case-image-modal-close" type="button" aria-label="Fechar imagem">×</button>
+    <img class="case-image-modal-content" src="" alt="">
+  </div>
+</div>
 
 <!-- DIFERENCIAIS -->
 <section class="section" id="diferenciais">

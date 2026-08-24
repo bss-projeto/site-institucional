@@ -121,11 +121,42 @@ function closeBlogModal() {
 
 renderBlogCards();
 
+// ── Case image viewer ──
+const caseImageModal = document.getElementById('case-image-modal');
+const caseImageModalContent = caseImageModal.querySelector('.case-image-modal-content');
+const caseImageModalClose = caseImageModal.querySelector('.case-image-modal-close');
+
+function openCaseImage(button) {
+  const image = button.closest('.case-card').querySelector('.case-image');
+  caseImageModalContent.src = image.src;
+  caseImageModalContent.alt = image.alt;
+  caseImageModal.classList.add('open');
+  caseImageModal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  caseImageModalClose.focus();
+}
+
+function closeCaseImage() {
+  caseImageModal.classList.remove('open');
+  caseImageModal.setAttribute('aria-hidden', 'true');
+  caseImageModalContent.src = '';
+  document.body.classList.remove('modal-open');
+}
+
+document.querySelectorAll('.case-arrow').forEach(button => {
+  button.addEventListener('click', () => openCaseImage(button));
+});
+caseImageModalClose.addEventListener('click', closeCaseImage);
+caseImageModal.querySelector('[data-close-case-image]').addEventListener('click', closeCaseImage);
+
 closeBlogModalBtn.addEventListener('click', closeBlogModal);
 blogModalBackdrop.addEventListener('click', closeBlogModal);
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && blogModal.classList.contains('open')) {
     closeBlogModal();
+  }
+  if (event.key === 'Escape' && caseImageModal.classList.contains('open')) {
+    closeCaseImage();
   }
 });
 

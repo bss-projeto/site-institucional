@@ -455,6 +455,10 @@
     position: absolute; inset: 0;
     transition: transform .5s;
   }
+  .case-image {
+    width: 100%; height: 100%; display: block; object-fit: cover;
+    opacity: .86;
+  }
   .case-card:hover .case-bg { transform: scale(1.06); }
   .case-overlay {
     position: absolute; inset: 0;
@@ -479,10 +483,12 @@
   .case-arrow {
     position: absolute; top: 20px; right: 20px;
     width: 36px; height: 36px; background: var(--accent);
+    border: 0; color: var(--white); cursor: pointer;
     display: flex; align-items: center; justify-content: center;
     font-size: 16px; opacity: 0; transition: opacity .3s;
   }
   .case-card:hover .case-arrow { opacity: 1; }
+  .case-arrow:focus-visible { opacity: 1; outline: 2px solid var(--white); outline-offset: 3px; }
 
   /* Case BGs – solid color placeholders with pattern */
   .case-bg-1 { background: linear-gradient(135deg, #1a3a2a 0%, #0d2018 100%); }
@@ -490,6 +496,31 @@
   .case-bg-3 { background: linear-gradient(135deg, #1a2035 0%, #0d1520 100%); }
   .case-bg-4 { background: linear-gradient(135deg, #251520 0%, #150d14 100%); }
   .case-bg-5 { background: linear-gradient(135deg, #1a1535 0%, #0d0c25 100%); }
+
+  .case-image-modal {
+    position: fixed; inset: 0; z-index: 1200; display: flex;
+    align-items: center; justify-content: center; padding: 24px;
+    opacity: 0; pointer-events: none; transition: opacity .25s ease;
+  }
+  .case-image-modal.open { opacity: 1; pointer-events: auto; }
+  .case-image-modal-backdrop {
+    position: absolute; inset: 0; background: rgba(3, 10, 19, .92);
+  }
+  .case-image-modal-dialog {
+    position: relative; z-index: 1; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .case-image-modal-content {
+    max-width: 100%; max-height: 100%; object-fit: contain;
+  }
+  .case-image-modal-close {
+    position: absolute; top: 0; right: 0; z-index: 2;
+    width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.3);
+    background: rgba(13,27,42,.8); color: var(--white); font-size: 26px;
+    cursor: pointer;
+  }
+  .case-image-modal-close:hover,
+  .case-image-modal-close:focus-visible { background: var(--accent); outline: none; }
 
   /* ─── DIFERENCIAIS ─── */
   .diffs-grid {
