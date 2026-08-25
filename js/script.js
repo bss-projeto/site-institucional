@@ -60,12 +60,15 @@ const blogModalBody = document.querySelector('.blog-modal-body');
 const closeBlogModalBtn = document.querySelector('.blog-modal-close');
 const blogModalBackdrop = document.querySelector('.blog-modal-backdrop');
 const blogGrid = document.getElementById('blog-grid');
+const contentSearchInput = document.getElementById('content-search-input');
+const contentSearchCount = document.getElementById('content-search-count');
 
 function renderBlogCards() {
   if (!blogGrid) return;
 
   const newsletterCard = document.createElement('div');
   newsletterCard.className = 'post-card post-card-newsletter';
+  newsletterCard.dataset.searchText = newsletterCard.textContent.toLocaleLowerCase('pt-BR');
   newsletterCard.style.background = 'rgba(232,97,26,.1)';
   newsletterCard.style.borderLeft = '3px solid var(--accent)';
   newsletterCard.innerHTML = `
@@ -79,6 +82,7 @@ function renderBlogCards() {
     const card = document.createElement('div');
     card.className = 'post-card';
     card.setAttribute('data-post-id', postId);
+    card.dataset.searchText = `${article.category} ${article.title} ${article.summary}`.toLocaleLowerCase('pt-BR');
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
     card.innerHTML = `
@@ -120,6 +124,37 @@ function closeBlogModal() {
 }
 
 renderBlogCards();
+
+function filterBlogCards() {
+  const query = contentSearchInput.value.trim().toLocaleLowerCase('pt-BR');
+  const cards = [...blogGrid.querySelectorAll('.post-card')];
+  let visibleCards = 0;
+
+  cards.forEach(card => {
+    const matches = !query || card.dataset.searchText.includes(query);
+    card.hidden = !matches;
+    if (matches) visibleCards += 1;
+  });
+
+  contentSearchCount.textContent = query
+    ? `${visibleCards} ${visibleCards === 1 ? 'resultado encontrado' : 'resultados encontrados'}`
+    : `${cards.length} conteúdos disponíveis`;
+
+  let emptyState = blogGrid.querySelector('.content-search-empty');
+  if (!visibleCards && query) {
+    if (!emptyState) {
+      emptyState = document.createElement('p');
+      emptyState.className = 'content-search-empty';
+      blogGrid.appendChild(emptyState);
+    }
+    emptyState.textContent = 'Nenhum conteúdo encontrado para esta busca.';
+  } else if (emptyState) {
+    emptyState.remove();
+  }
+}
+
+contentSearchInput.addEventListener('input', filterBlogCards);
+filterBlogCards();
 
 // ── Case image viewer ──
 const caseImageModal = document.getElementById('case-image-modal');
