@@ -523,3 +523,111 @@ window.addEventListener('scroll', () => {
 
 // ── Initialize Contact Info ──
 populateContactLinks();
+
+// ── Holiday Topbar & Hero Particles ──
+(function initHolidayExperience() {
+  const holidayBar = document.getElementById('holiday-bar');
+  const holidayBarClose = document.getElementById('holiday-bar-close');
+  const STORAGE_KEY = 'bss_holiday_bar_closed';
+
+  if (holidayBar) {
+    try {
+      if (sessionStorage.getItem(STORAGE_KEY) === '1') {
+        holidayBar.hidden = true;
+      }
+    } catch (_) {}
+
+    if (holidayBarClose) {
+      holidayBarClose.addEventListener('click', () => {
+        holidayBar.hidden = true;
+        try {
+          sessionStorage.setItem(STORAGE_KEY, '1');
+        } catch (_) {}
+      });
+    }
+  }
+
+  const canvas = document.getElementById('holiday-snow');
+  const hero = document.getElementById('inicio');
+  if (!canvas || !hero) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let particles = [];
+  let rafId = null;
+  let isHeroVisible = true;
+
+  function buildParticles() {
+    const count = window.innerWidth < 768 ? 26 : 48;
+    particles = Array.from({ length: count }, (_, idx) => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: 1.1 + Math.random() * 2.2,
+      vy: 0.35 + Math.random() * 0.75,
+      vx: (Math.random() - 0.5) * 0.35,
+      alpha: 0.25 + Math.random() * 0.45,
+      gold: idx % 3 === 0
+    }));
+  }
+
+  function resize() {
+    const rect = hero.getBoundingClientRect();
+    width = Math.max(1, Math.floor(rect.width));
+    height = Math.max(1, Math.floor(rect.height));
+    canvas.width = width;
+    canvas.height = height;
+    buildParticles();
+  }
+
+  function step() {
+    if (!isHeroVisible || document.hidden) {
+      rafId = null;
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.y > height + 4) {
+        p.y = -4;
+        p.x = Math.random() * width;
+      }
+      if (p.x > width + 4) p.x = -4;
+      if (p.x < -4) p.x = width + 4;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.gold
+        ? `rgba(255, 182, 0, ${p.alpha})`
+        : `rgba(255, 255, 255, ${p.alpha * 0.85})`;
+      ctx.fill();
+    }
+
+    rafId = requestAnimationFrame(step);
+  }
+
+  function start() {
+    if (!rafId && isHeroVisible && !document.hidden) {
+      rafId = requestAnimationFrame(step);
+    }
+  }
+
+  resize();
+  start();
+
+  window.addEventListener('resize', resize, { passive: true });
+  document.addEventListener('visibilitychange', start);
+
+  if ('IntersectionObserver' in window) {
+    const heroObserver = new IntersectionObserver((entries) => {
+      isHeroVisible = Boolean(entries[0] && entries[0].isIntersecting);
+      if (isHeroVisible) start();
+    }, { threshold: 0.05 });
+    heroObserver.observe(hero);
+  }
+})();

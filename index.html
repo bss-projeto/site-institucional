@@ -54,6 +54,17 @@
 </head>
 <body>
 
+<!-- HOLIDAY BAR -->
+<div class="holiday-bar" id="holiday-bar" role="region" aria-label="Mensagem de Boas Festas">
+  <div class="holiday-bar-inner">
+    <p class="holiday-bar-text">
+      <span aria-hidden="true">🎄</span>
+      <strong>Boas Festas!</strong> A BSS Projetos Engenharia deseja um Feliz Natal e um Próspero 2027 a todos os clientes e parceiros.
+    </p>
+    <button class="holiday-bar-close" id="holiday-bar-close" type="button" aria-label="Fechar aviso de Boas Festas">×</button>
+  </div>
+</div>
+
 <!-- NAV -->
 <nav id="main-nav">
   <div class="nav-inner">
@@ -73,6 +84,11 @@
       <span></span><span></span><span></span>
     </button>
   </div>
+  <div class="holiday-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
   <div class="mobile-menu" id="mobile-menu">
     <a href="#quem-somos">Quem Somos</a>
     <a href="#solucoes">Soluções</a>
@@ -88,8 +104,10 @@
 <section class="hero" id="inicio">
   <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="none" poster="assets/img/hero-poster.jpg" data-src="assets/videos/intro.mp4" aria-hidden="true"></video>
   <div class="hero-bg"></div>
+  <canvas class="holiday-snow" id="holiday-snow" aria-hidden="true"></canvas>
   <div class="hero-content">
     <div>
+      <div class="hero-holiday-pill"><span aria-hidden="true">✨</span> Feliz Natal &amp; Próspero 2027</div>
       <div class="hero-eyebrow">Engenharia Industrial</div>
       <h1>Engenharia para<br><em>Implantação,</em><br>Expansão e<br>Modernização<br>Industrial</h1>
       <p class="hero-sub">Mais de 30 anos de experiência e mais de 3.000 projetos desenvolvidos nos setores sucroenergético, fertilizantes, químico, armazenagem de grãos entre outros.</p>
@@ -122,6 +140,28 @@
     </div>
   </div>
 </div>
+
+<!-- BOAS FESTAS -->
+<section class="holiday-greeting" id="boas-festas" aria-label="Mensagem de Natal e Ano Novo">
+  <div class="section-inner">
+    <div class="holiday-card reveal">
+      <div class="holiday-card-emblem" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
+          <path d="M32 6L35.4 13.8L43.8 14.6L37.4 20.2L39.3 28.4L32 24L24.7 28.4L26.6 20.2L20.2 14.6L28.6 13.8L32 6Z" stroke="#FFB600" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M32 26L46 43H18L32 26Z" stroke="#FFE4AA" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M32 36L51 54H13L32 36Z" stroke="#FFB600" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="32" y1="54" x2="32" y2="60" stroke="#FFB600" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="holiday-card-body">
+        <div class="holiday-card-eyebrow">Boas Festas • 2026 — 2027</div>
+        <h2 class="holiday-card-title">Um Feliz Natal e um 2027 Construído Sobre Bases Sólidas</h2>
+        <p class="holiday-card-text">Encerramos mais um ano agradecendo aos nossos clientes, parceiros e colaboradores pela confiança em cada empreendimento. Que as festas de fim de ano tragam paz e renovação, e que 2027 seja marcado por novos investimentos, segurança e grandes realizações industriais.</p>
+      </div>
+      <a class="btn-primary holiday-card-cta" href="#contato">Planejar Projetos de 2027 →</a>
+    </div>
+  </div>
+</section>
 
 <!-- QUEM SOMOS -->
 <section class="section" id="quem-somos">
@@ -563,7 +603,7 @@
     </div>
     <div class="footer-bottom">
       <p>© 2026 BSS Projetos Engenharia. Todos os direitos reservados.</p>
-      <p>Desenvolvido com foco em resultados industriais.</p>
+      <p>🎄 Boas Festas e um Próspero 2027 — Engenharia com foco em resultados industriais.</p>
     </div>
   </div>
 </footer>
