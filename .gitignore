@@ -1,0 +1,9 @@
+# Python virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# IDE / OS
+.vscode/
+.DS_Store
+Thumbs.db

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Engenharia Multidisciplinar para Usinas, Química e Armazenagem | BSS</title>
+<title>Engenharia Industrial Multidisciplinar | BSS Projetos</title>
 <meta name="description" content="A BSS desenvolve projetos de engenharia multidisciplinar para usinas, fertilizantes, indústria química e armazenagem de açúcar e grãos em todo o Brasil.">
 <link rel="canonical" href="https://www.bssprojetos.com/">
 <meta name="robots" content="index, follow">
@@ -11,14 +11,17 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="BSS Projetos Engenharia">
-<meta property="og:title" content="Engenharia Multidisciplinar para Usinas, Indústria, Química e Armazenagem | BSS">
+<meta property="og:title" content="Engenharia Multidisciplinar para Usinas, Química e Armazenagem | BSS">
 <meta property="og:description" content="Projetos de engenharia para implantação, expansão e modernização de empreendimentos industriais.">
 <meta property="og:url" content="https://www.bssprojetos.com/">
-<meta property="og:image" content="https://www.bssprojetos.com/assets/img/logo-bss.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Engenharia Multidisciplinar | BSS Projetos Engenharia">
+<meta property="og:image" content="https://www.bssprojetos.com/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BSS Projetos Engenharia — Engenharia Multidisciplinar Industrial">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Engenharia Industrial Multidisciplinar | BSS Projetos">
 <meta name="twitter:description" content="Projetos de engenharia para implantação, expansão e modernização industrial.">
-<meta name="twitter:image" content="https://www.bssprojetos.com/assets/img/logo-bss.png">
+<meta name="twitter:image" content="https://www.bssprojetos.com/assets/img/og-image.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,8 +29,14 @@
   "name": "BSS Projetos Engenharia",
   "url": "https://www.bssprojetos.com/",
   "logo": "https://www.bssprojetos.com/assets/img/logo-bss.png",
+  "image": "https://www.bssprojetos.com/assets/img/og-image.jpg",
   "email": "sander@bssprojetos.com",
   "telephone": "+55 16 99279-0880",
+  "address": {
+    "@type": "PostalAddress",
+    "addressRegion": "SP",
+    "addressCountry": "BR"
+  },
   "areaServed": "BR",
   "sameAs": [
     "https://www.linkedin.com/company/82604793",
@@ -37,8 +46,10 @@
 }
 </script>
 <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -51,33 +62,31 @@
     </a>
     <ul class="nav-links">
       <li><a href="#quem-somos">Quem Somos</a></li>
+      <li><a href="#solucoes">Soluções</a></li>
       <li><a href="#mercados">Mercados</a></li>
-      <!-- <li><a href="#solucoes">Soluções</a></li> -->
       <li><a href="#cases">Cases</a></li>
       <li><a href="#blog">Conteúdo</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
     <a class="nav-cta" href="#contato">Solicitar Proposta</a>
-    <button class="hamburger" id="menu-btn" aria-label="Menu">
+    <button class="hamburger" id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span><span></span>
     </button>
   </div>
   <div class="mobile-menu" id="mobile-menu">
     <a href="#quem-somos">Quem Somos</a>
+    <a href="#solucoes">Soluções</a>
     <a href="#mercados">Mercados</a>
-    <!-- <a href="#solucoes">Soluções</a> -->
     <a href="#cases">Cases</a>
     <a href="#blog">Conteúdo</a>
     <a href="#contato">Contato</a>
-    <a href="#contato" style="color:var(--accent);font-weight:700">→ Solicitar Proposta</a>
+    <a href="#contato" class="mobile-menu-cta">→ Solicitar Proposta</a>
   </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero" id="inicio">
-  <video class="hero-video" autoplay muted loop playsinline>
-    <source src="assets/videos/intro.mp4" type="video/mp4" />
-  </video>
+  <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="none" poster="assets/img/hero-poster.jpg" data-src="assets/videos/intro.mp4" aria-hidden="true"></video>
   <div class="hero-bg"></div>
   <div class="hero-content">
     <div>
@@ -96,19 +105,19 @@
 <div class="numbers">
   <div class="numbers-grid">
     <div class="num-item">
-      <span class="num-val" data-target="3000" data-prefix="+" data-suffix="">0</span>
+      <span class="num-val" data-target="3000" data-prefix="+" data-suffix="">+3.000</span>
       <span class="num-label">Projetos Desenvolvidos</span>
     </div>
     <div class="num-item">
-      <span class="num-val" data-target="30" data-prefix="+" data-suffix=" Anos">0</span>
+      <span class="num-val" data-target="30" data-prefix="+" data-suffix=" Anos">+30 Anos</span>
       <span class="num-label">Experiência Industrial</span>
     </div>
     <div class="num-item">
-      <span class="num-val" style="font-size:clamp(20px,2.2vw,34px);font-family:var(--font-display);font-weight:900;">SP • MG • GO<br>MT • MS • PR</span>
+      <span class="num-val num-val-states">SP • MG • GO<br>MT • MS • PR</span>
       <span class="num-label">Atuação Nacional</span>
     </div>
     <div class="num-item">
-      <span class="num-val" style="font-size:clamp(18px,2vw,30px);font-family:var(--font-display);font-weight:900;">🌍 Arábia<br>Saudita</span>
+      <span class="num-val num-val-intl">🌍 Arábia<br>Saudita</span>
       <span class="num-label">Experiência Internacional</span>
     </div>
   </div>
@@ -124,25 +133,95 @@
       <div class="about-content">
         <p class="section-body">A <strong>BSS Projetos Engenharia</strong> é uma empresa especializada no desenvolvimento de projetos de engenharia industrial, reconhecida pela excelência técnica, experiência prática e compromisso com a entrega de soluções seguras, eficientes e economicamente viáveis.</p>
         <p class="section-body">Possui equipe com mais de <strong>30 anos de experiência no setor industrial</strong> e um portfólio com mais de <strong>3.000 projetos desenvolvidos</strong>, atuando nas disciplinas de engenharia civil, mecânica, hidráulica e elétrica, oferecendo soluções completas para implantação, ampliação, modernização e adequação de plantas industriais.</p>
-        <p class="section-body">Nossa atuação abrange todas as fases da engenharia, desde os estudos de viabilidade e levantamentos técnicos em campo até o desenvolvimento de projetos executivos, memoriais de cálculo, especificações técnicas, listas de materiais, consultorias, laudos e acompanhamento técnico especializado.</p>
-        <p class="section-body">Ao longo de nossa trajetória, participamos de empreendimentos de grande porte nos setores sucroenergético, químico, fertilizantes e grãos, desenvolvendo projetos multidisciplinares com elevado nível de engenharia. </p>
+        <p class="section-body">Nossa atuação abrange todas as fases da engenharia, desde os estudos de viabilidade e levantamentos técnicos em campo até o desenvolvimento de projetos executivos, memoriais de cálculo, especificações técnicas, listas de materiais, consultorias, laudos e acompanhamento técnico especializado, com responsabilidade técnica registrada no <strong>CREA e emissão de ART</strong>.</p>
+        <p class="section-body">Ao longo de nossa trajetória, participamos de empreendimentos de grande porte nos setores sucroenergético, químico, fertilizantes e grãos, desenvolvendo projetos multidisciplinares com elevado nível de engenharia.</p>
         <p class="section-body">Entre nossos principais trabalhos destacam-se o desenvolvimento completo dos projetos para unidades de moagem de cana-de-açúcar, projetos de implantação e detalhamento executivo de plantas industriais químicas, além da engenharia para sistemas de armazenagem de açúcar a granel com capacidade de até 70.000 toneladas.</p>
       </div>
       <div class="about-visual">
         <div class="about-img-wrap">
           <div class="about-img">
-            <img src="assets/img/sander_terno.jpeg" alt="Sander CEO da BSS Projetos" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <img src="assets/img/sander_terno.jpeg" alt="Sander — CEO e Responsável Técnico da BSS Projetos Engenharia" loading="lazy">
           </div>
-          <p class="about-img-caption">Sander CEO da BSS PROJETOS ENGENHARIA</p>
+          <p class="about-img-caption">Sander — CEO &amp; Responsável Técnico<br>BSS Projetos Engenharia</p>
         </div>
       </div>
     </div>
     <p class="about-bottom-paragraph">
-      Na BSS Projetos Engenharia, cada projeto é desenvolvido com base nas normas técnicas vigentes, nas melhores práticas da engenharia e na experiência adquirida em campo. Nosso compromisso é entregar soluções que proporcionem <strong>segurança estrutural, confiabilidade operacional, facilidade construtiva, otimização de custos e máxima eficiência durante a implantação e operação dos empreendimentos</strong>.
+      Na BSS Projetos Engenharia, cada projeto é desenvolvido com base nas normas técnicas vigentes (<strong>ABNT NBR e NRs aplicáveis</strong>), nas melhores práticas da engenharia e na experiência adquirida em campo. Nosso compromisso é entregar soluções que proporcionem <strong>segurança estrutural, confiabilidade operacional, facilidade construtiva, otimização de custos e máxima eficiência durante a implantação e operação dos empreendimentos</strong>.
     </p>
     <p class="about-bottom-paragraph">
       Mais do que desenvolver projetos, somos parceiros estratégicos dos nossos clientes. Trabalhamos de forma integrada para compreender os desafios de cada empreendimento e transformar necessidades operacionais em soluções de engenharia sólidas, inovadoras e preparadas para atender às demandas da indústria moderna.
     </p>
+  </div>
+</section>
+
+<!-- SOLUÇÕES -->
+<section class="section solutions" id="solucoes">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Disciplinas e Escopo</div>
+    <h2 class="section-title reveal">Soluções Completas de<br>Engenharia Industrial</h2>
+    <div class="solutions-grid reveal">
+      <div class="sol-card">
+        <span class="sol-num">01 / CIVIL E FUNDAÇÕES</span>
+        <h3 class="sol-title">Engenharia Civil Industrial</h3>
+        <ul class="sol-list">
+          <li>Fundações para equipamentos pesados e máquinas rotativas</li>
+          <li>Bases para silos, tanques e torres de processo</li>
+          <li>Pisos industriais de alto desempenho e contenções</li>
+          <li>Terraplenagem, arruamento, pavimentação e drenagem</li>
+        </ul>
+      </div>
+      <div class="sol-card">
+        <span class="sol-num">02 / ESTRUTURAS</span>
+        <h3 class="sol-title">Estruturas Metálicas e Concreto</h3>
+        <ul class="sol-list">
+          <li>Galpões industriais e armazéns de açúcar e grãos</li>
+          <li>Estruturas em concreto armado, protendido e aço</li>
+          <li>Pipe racks, passarelas, escadas e plataformas</li>
+          <li>Reforço e recuperação estrutural de ativos</li>
+        </ul>
+      </div>
+      <div class="sol-card">
+        <span class="sol-num">03 / MECÂNICA E PROCESSOS</span>
+        <h3 class="sol-title">Mecânica e Tubulações</h3>
+        <ul class="sol-list">
+          <li>Layout industrial e arranjo físico de equipamentos</li>
+          <li>Redes de bombeamento e transferência de fluidos</li>
+          <li>Sistemas para ambientes agressivos e ácidos</li>
+          <li>Especificações técnicas e listas de materiais</li>
+        </ul>
+      </div>
+      <div class="sol-card">
+        <span class="sol-num">04 / HIDRÁULICA</span>
+        <h3 class="sol-title">Hidráulica e Utilidades</h3>
+        <ul class="sol-list">
+          <li>Redes de água industrial e sistemas de combate a incêndio</li>
+          <li>Captação, reservação e drenagem pluvial industrial</li>
+          <li>Infraestrutura para tratamento e condução de efluentes</li>
+          <li>Dimensionamento hidráulico e memoriais descritivos</li>
+        </ul>
+      </div>
+      <div class="sol-card">
+        <span class="sol-num">05 / ELÉTRICA</span>
+        <h3 class="sol-title">Elétrica e Infraestrutura</h3>
+        <ul class="sol-list">
+          <li>Infraestrutura elétrica para plantas industriais</li>
+          <li>Distribuição de força, encaminhamentos e painéis</li>
+          <li>Sistemas de aterramento e proteção (SPDA)</li>
+          <li>Compatibilização eletromecânica multidisciplinar</li>
+        </ul>
+      </div>
+      <div class="sol-card">
+        <span class="sol-num">06 / CONSULTORIA E LAUDOS</span>
+        <h3 class="sol-title">Estudos, Inspeções e ART</h3>
+        <ul class="sol-list">
+          <li>Estudos de viabilidade e levantamentos em campo</li>
+          <li>Inspeções periódicas e laudos de integridade estrutural</li>
+          <li>Memoriais de cálculo e projetos executivos completos</li>
+          <li>Acompanhamento técnico e emissão de ART (CREA)</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -152,11 +231,11 @@
     <div class="eyebrow reveal">Mercados de Atuação</div>
     <h2 class="section-title reveal">Setores que Movem<br>a Indústria Brasileira</h2>
     <div class="markets-grid reveal">
-      <div class="market-card">      
+      <div class="market-card">
         <div class="market-bg" style="background:linear-gradient(160deg,#1a3520 0%,#0d1f14 100%);"></div>
         <div class="market-overlay"></div>
         <div class="market-media">
-          <img src="assets/img/usina_socroalcooleira.png" alt="Usina Sucroenergética" loading="lazy">
+          <img src="assets/img/usina_sucroenergetica.jpg" alt="Usina Sucroenergética" loading="lazy">
           <span class="label">Usina Sucroenergética</span>
         </div>
         <div class="market-content">
@@ -168,19 +247,19 @@
         <div class="market-bg" style="background:linear-gradient(160deg,#2a2010 0%,#1a1208 100%);"></div>
         <div class="market-overlay"></div>
         <div class="market-media">
-          <img src="assets/img/fertilizantes.png" alt="Fertilizantes" loading="lazy">
+          <img src="assets/img/fertilizantes.jpg" alt="Fertilizantes" loading="lazy">
           <span class="label">Fertilizantes</span>
         </div>
         <div class="market-content">
           <p class="market-desc">Projetos especializados para plantas de fertilizantes com controle rigoroso de cargas e ambientes agressivos.</p>
-          <a class="market-link" href="#cases">Ver Projetos</a>
+          <a class="market-link" href="#solucoes">Ver Soluções</a>
         </div>
       </div>
       <div class="market-card">
         <div class="market-bg" style="background:linear-gradient(160deg,#1a2035 0%,#0d1520 100%);"></div>
         <div class="market-overlay"></div>
         <div class="market-media">
-          <img src="assets/img/planta_industrial.png" alt="Indústria Química" loading="lazy">
+          <img src="assets/img/planta_industrial.jpg" alt="Indústria Química" loading="lazy">
           <span class="label">Indústria Química</span>
         </div>
         <div class="market-content">
@@ -192,7 +271,7 @@
         <div class="market-bg" style="background:linear-gradient(160deg,#251a10 0%,#1a1008 100%);"></div>
         <div class="market-overlay"></div>
         <div class="market-media">
-          <img src="assets/img/silo_armazenamento.png" alt="Armazenagem e Grãos" loading="lazy">
+          <img src="assets/img/silo_armazenamento.jpg" alt="Armazenagem e Grãos" loading="lazy">
           <span class="label">Armazenagem e Grãos</span>
         </div>
         <div class="market-content">
@@ -213,7 +292,7 @@
       <div class="case-card">
         <div class="case-bg case-bg-1"><img class="case-image" src="assets/img/armazem_acucar.jpeg" alt="Armazém de açúcar" loading="lazy"></div>
         <div class="case-overlay"></div>
-        <button class="case-arrow" type="button" aria-label="Ampliar imagem do armazém de açúcar">→</button>
+        <button class="case-arrow" type="button" aria-label="Ampliar imagem do armazém de açúcar">↗</button>
         <div class="case-content">
           <span class="case-tag">Setor Sucroenergético</span>
           <div class="case-title">Engenharia Completa para Armazém de Açúcar</div>
@@ -223,7 +302,7 @@
       <div class="case-card">
         <div class="case-bg case-bg-2"><img class="case-image" src="assets/img/silo.jpeg" alt="Silo vertical de milho" loading="lazy"></div>
         <div class="case-overlay"></div>
-        <button class="case-arrow" type="button" aria-label="Ampliar imagem do silo vertical">→</button>
+        <button class="case-arrow" type="button" aria-label="Ampliar imagem do silo vertical">↗</button>
         <div class="case-content">
           <span class="case-tag">Armazenagem de Grãos</span>
           <div class="case-title">Silo Vertical de 23.000 t de Milho</div>
@@ -233,7 +312,7 @@
       <div class="case-card">
         <div class="case-bg case-bg-3"><img class="case-image" src="assets/img/planta_quimica.jpeg" alt="Planta química industrial" loading="lazy"></div>
         <div class="case-overlay"></div>
-        <button class="case-arrow" type="button" aria-label="Ampliar imagem da planta química">→</button>
+        <button class="case-arrow" type="button" aria-label="Ampliar imagem da planta química">↗</button>
         <div class="case-content">
           <span class="case-tag">Indústria Química</span>
           <div class="case-title">Planta para Armazenamento e Transferência de Ácidos</div>
@@ -243,7 +322,7 @@
       <div class="case-card">
         <div class="case-bg case-bg-4"><img class="case-image" src="assets/img/planta_moagem.jpeg" alt="Área de moagem de cana" loading="lazy"></div>
         <div class="case-overlay"></div>
-        <button class="case-arrow" type="button" aria-label="Ampliar imagem da área de moagem">→</button>
+        <button class="case-arrow" type="button" aria-label="Ampliar imagem da área de moagem">↗</button>
         <div class="case-content">
           <span class="case-tag">Usina de Cana</span>
           <div class="case-title">Engenharia Civil para Área de Moagem</div>
@@ -253,7 +332,7 @@
       <div class="case-card">
         <div class="case-bg case-bg-5"><img class="case-image" src="assets/img/arabia_saudita.jpeg" alt="Projeto industrial na Arábia Saudita" loading="lazy"></div>
         <div class="case-overlay"></div>
-        <button class="case-arrow" type="button" aria-label="Ampliar imagem do projeto na Arábia Saudita">→</button>
+        <button class="case-arrow" type="button" aria-label="Ampliar imagem do projeto na Arábia Saudita">↗</button>
         <div class="case-content">
           <span class="case-tag">🌍 Projeto Internacional</span>
           <div class="case-title">Projeto na Arábia Saudita</div>
@@ -275,42 +354,42 @@
 <!-- DIFERENCIAIS -->
 <section class="section" id="diferenciais">
   <div class="section-inner">
-    <div style="text-align:center" class="reveal">
-      <div class="eyebrow" style="text-align:center">Por que escolher a BSS?</div>
-      <h2 class="section-title" style="text-align:center">Diferenciais que<br>Fazem a Diferença</h2>
+    <div class="diffs-header reveal">
+      <div class="eyebrow">Por que escolher a BSS?</div>
+      <h2 class="section-title">Diferenciais que<br>Fazem a Diferença</h2>
     </div>
     <div class="diffs-grid reveal">
       <div class="diff-item">
-        <div class="diff-icon">🏆</div>
+        <div class="diff-icon" aria-hidden="true">🏆</div>
         <div class="diff-title">+3.000 Projetos</div>
         <p class="diff-text">Experiência comprovada por décadas de projetos entregues nos maiores setores industriais do Brasil.</p>
       </div>
       <div class="diff-item">
-        <div class="diff-icon">⏱️</div>
+        <div class="diff-icon" aria-hidden="true">⏱️</div>
         <div class="diff-title">+30 Anos de Experiência</div>
         <p class="diff-text">Conhecimento prático de campo que só o tempo e a vivência industrial são capazes de construir.</p>
       </div>
       <div class="diff-item">
-        <div class="diff-icon">🎯</div>
+        <div class="diff-icon" aria-hidden="true">🎯</div>
         <div class="diff-title">Especialização Industrial</div>
-        <p class="diff-text">Foco total em empreendimentos industriais. Conhecemos os desafios de cada setor.</p>
+        <p class="diff-text">Foco total em empreendimentos industriais. Conhecemos os desafios e normas técnicas de cada setor.</p>
       </div>
       <div class="diff-item">
-        <div class="diff-icon">⚙️</div>
+        <div class="diff-icon" aria-hidden="true">⚙️</div>
         <div class="diff-title">Engenharia Multidisciplinar</div>
-        <p class="diff-text">Civil, estrutural, mecânica, hidráulica e de processos. Um único escritório, visão completa do projeto.</p>
+        <p class="diff-text">Civil, estrutural, mecânica, hidráulica e elétrica. Um único escritório, visão completa do projeto.</p>
       </div>
       <div class="diff-item">
-        <div class="diff-icon">🏗️</div>
+        <div class="diff-icon" aria-hidden="true">🏗️</div>
         <div class="diff-title">Visão de Implantação</div>
-        <p class="diff-text">Projetos pensados para execução real, não apenas para o papel. Entregamos o que pode ser construído.</p>
+        <p class="diff-text">Projetos pensados para execução real em obra, com responsabilidade técnica (CREA/ART) do início ao fim.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- BLOG -->
-<section class="section" id="blog" style="background:var(--steel)">
+<section class="section blog-section" id="blog">
   <div class="section-inner">
     <div class="eyebrow reveal">Conteúdo Técnico</div>
     <h2 class="section-title reveal">Conhecimento que<br>Gera Confiança</h2>
@@ -340,14 +419,13 @@
       </div>
       <div class="blog-modal-body"></div>
       <div class="blog-modal-footer">
-        <a class="blog-modal-cta" href="#contato">Falar com a BSS</a>
+        <a class="blog-modal-cta" id="blog-modal-cta" href="#contato">Falar com a BSS</a>
       </div>
     </div>
   </div>
 </div>
 
 <!-- CLIENTES -->
- <!-- CLIENTES -->
 <section class="section clients" id="clientes">
   <div class="section-inner">
     <div class="eyebrow reveal">Clientes e Parceiros</div>
@@ -357,7 +435,7 @@
 </section>
 
 <!-- CONTATO -->
-<section class="section" id="contato">
+<section class="section contact-section" id="contato">
   <div class="section-inner">
     <div class="eyebrow reveal">Fale com a BSS</div>
     <h2 class="section-title reveal">Vamos Trabalhar<br>no seu Projeto</h2>
@@ -366,64 +444,76 @@
         <p>A BSS Projetos Engenharia desenvolve soluções para implantação, expansão e modernização de empreendimentos industriais, transformando investimentos em instalações seguras, produtivas e executáveis.</p>
         <div class="contact-details">
           <div class="contact-item">
-            <div class="c-icon">📧</div>
+            <div class="c-icon" aria-hidden="true">📧</div>
             <div>
               <div class="c-label">E-mail</div>
-              <div class="c-val"><a data-contact-href="email" data-contact-text="email" style="color:var(--white);text-decoration:none;"></a></div>
+              <div class="c-val"><a data-contact-href="email" data-contact-text="email"></a></div>
             </div>
           </div>
           <div class="contact-item">
-            <div class="c-icon">📱</div>
+            <div class="c-icon" aria-hidden="true">📱</div>
             <div>
               <div class="c-label">WhatsApp / Telefone</div>
-              <div class="c-val"><a data-contact-href="phone" data-contact-text="phone" style="color:var(--white);text-decoration:none;"></a></div>
+              <div class="c-val"><a data-contact-href="phone" data-contact-text="phone"></a></div>
             </div>
           </div>
           <div class="contact-item">
-            <div class="c-icon">📍</div>
+            <div class="c-icon" aria-hidden="true">📍</div>
             <div>
-              <div class="c-label">Localização</div>
-              <div class="c-val">São Paulo, Brasil</div>
+              <div class="c-label">Atuação</div>
+              <div class="c-val">Estado de São Paulo • Atendimento Nacional e Internacional</div>
             </div>
           </div>
           <div class="contact-item">
-            <div class="c-icon">in</div>
+            <div class="c-icon c-icon-text" aria-hidden="true">in</div>
             <div>
               <div class="c-label">LinkedIn</div>
-              <div class="c-val"><a data-contact-href="linkedin" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;">BSS Projetos Engenharia</a></div>
+              <div class="c-val"><a class="contact-link-accent" data-contact-href="linkedin" target="_blank" rel="noopener noreferrer">BSS Projetos Engenharia</a></div>
             </div>
           </div>
         </div>
       </div>
-      <form class="contact-form" id="contact-form" onsubmit="submitForm(event)">
-        <input type="hidden" name="_subject" value="Novo contato pelo formulário do site - BSS Projetos">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
+      <form class="contact-form" id="contact-form">
+        <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-row">
           <div class="form-group">
             <label for="nome">Nome *</label>
-            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" autocomplete="name" required>
           </div>
           <div class="form-group">
             <label for="empresa">Empresa *</label>
-            <input type="text" id="empresa" name="empresa" placeholder="Nome da empresa" required>
+            <input type="text" id="empresa" name="empresa" placeholder="Nome da empresa" autocomplete="organization" required>
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label for="telefone">Telefone</label>
-            <input type="tel" id="telefone" name="telefone" placeholder="+55 (00) 00000-0000">
+            <label for="telefone">Telefone / WhatsApp</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="+55 (00) 00000-0000" autocomplete="tel">
           </div>
           <div class="form-group">
             <label for="email">E-mail *</label>
-            <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+            <input type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email" required>
           </div>
         </div>
         <div class="form-group">
-          <label for="mensagem">Mensagem</label>
-          <textarea id="mensagem" name="mensagem" rows="5" placeholder="Descreva seu projeto ou necessidade..."></textarea>
+          <label for="assunto">Tipo de Solicitação</label>
+          <select id="assunto" name="assunto">
+            <option value="Solicitar Proposta de Projeto">Solicitar Proposta de Projeto</option>
+            <option value="Consultoria, Laudo ou Inspeção">Consultoria, Laudo ou Inspeção</option>
+            <option value="Receber Conteúdo Técnico (Newsletter)">Receber Conteúdo Técnico (Newsletter)</option>
+            <option value="Outro Assunto">Outro Assunto</option>
+          </select>
         </div>
+        <div class="form-group">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="5" placeholder="Descreva seu projeto, escopo ou necessidade..."></textarea>
+        </div>
+        <label class="form-consent" for="lgpd">
+          <input type="checkbox" id="lgpd" name="lgpd" required>
+          <span>Concordo com o tratamento dos meus dados exclusivamente para retorno técnico e comercial da BSS Projetos Engenharia (LGPD).</span>
+        </label>
         <button type="submit" class="form-submit">Solicitar Proposta →</button>
+        <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
       </form>
     </div>
   </div>
@@ -437,10 +527,18 @@
         <span class="footer-logo">BSS <span>PROJETOS ENGENHARIA</span></span>
         <p class="footer-tagline">Soluções de engenharia para implantação, expansão e modernização de empreendimentos industriais — transformando investimentos em instalações seguras, produtivas e executáveis.</p>
         <div class="footer-socials">
-          <a class="social-btn" data-contact-href="linkedin" target="_blank" rel="noopener noreferrer">in</a>
-          <a class="social-btn" data-contact-href="instagram" target="_blank" rel="noopener noreferrer">◉</a>
-          <a class="social-btn" data-contact-href="facebook" target="_blank" rel="noopener noreferrer">f</a>
-          <a class="social-btn" data-contact-href="whatsapp" target="_blank" rel="noopener noreferrer">W</a>
+          <a class="social-btn" data-contact-href="linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da BSS Projetos Engenharia" title="LinkedIn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/></svg>
+          </a>
+          <a class="social-btn" data-contact-href="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram da BSS Projetos Engenharia" title="Instagram">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2C22 19.4 19.4 22 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2ZM7.6 4C5.61 4 4 5.61 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4C18.39 20 20 18.39 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6ZM17.25 5.5C17.94 5.5 18.5 6.06 18.5 6.75C18.5 7.44 17.94 8 17.25 8C16.56 8 16 7.44 16 6.75C16 6.06 16.56 5.5 17.25 5.5ZM12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7ZM12 9C10.34 9 9 10.34 9 12C9 13.66 10.34 15 12 15C13.66 15 15 13.66 15 12C15 10.34 13.66 9 12 9Z"/></svg>
+          </a>
+          <a class="social-btn" data-contact-href="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook da BSS Projetos Engenharia" title="Facebook">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M13.5 22V13.1H16.5L16.95 9.6H13.5V7.38C13.5 6.37 13.78 5.68 15.23 5.68H17.07V2.56C16.75 2.52 15.66 2.42 14.39 2.42C11.74 2.42 9.93 4.04 9.93 7.01V9.6H6.92V13.1H9.93V22H13.5Z"/></svg>
+          </a>
+          <a class="social-btn" data-contact-href="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da BSS Projetos Engenharia" title="WhatsApp">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.31 20.62C8.76 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.75 16.01C17.51 16.69 16.34 17.31 15.8 17.39C15.31 17.46 14.69 17.49 14.01 17.27C13.6 17.14 13.07 16.96 12.39 16.67C9.54 15.44 7.68 12.56 7.54 12.37C7.4 12.18 6.38 10.83 6.38 9.43C6.38 8.03 7.11 7.34 7.37 7.05C7.63 6.76 7.94 6.69 8.13 6.69C8.32 6.69 8.51 6.69 8.68 6.7C8.86 6.71 9.09 6.63 9.33 7.2C9.57 7.77 10.14 9.18 10.21 9.32C10.28 9.46 10.33 9.63 10.24 9.82C10.15 10.01 10.1 10.13 9.96 10.29C9.82 10.45 9.67 10.65 9.54 10.77C9.4 10.91 9.25 11.06 9.42 11.35C9.59 11.64 10.16 12.57 11.01 13.33C12.1 14.3 13.02 14.61 13.31 14.75C13.6 14.89 13.77 14.87 13.94 14.68C14.11 14.49 14.66 13.84 14.85 13.55C15.04 13.26 15.23 13.31 15.5 13.41C15.77 13.51 17.2 14.21 17.49 14.36C17.78 14.51 17.97 14.58 18.04 14.7C18.11 14.82 18.11 15.33 17.75 16.01Z"/></svg>
+          </a>
         </div>
       </div>
       <div class="footer-col">
@@ -457,6 +555,7 @@
         <ul>
           <li><a data-contact-href="email" data-contact-text="email"></a></li>
           <li><a data-contact-href="phone" data-contact-text="phone"></a></li>
+          <li><a href="#solucoes">Soluções de Engenharia</a></li>
           <li><a href="#cases">Cases de Projetos</a></li>
           <li><a href="#blog">Conteúdo Técnico</a></li>
         </ul>
@@ -470,7 +569,9 @@
 </footer>
 
 <!-- WA FLOAT -->
-<a class="wa-float" data-contact-href="phone" target="_blank" rel="noopener noreferrer" title="Falar no WhatsApp">💬</a>
+<a class="wa-float" data-contact-href="phone" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp com a BSS Projetos" title="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.31 20.62C8.76 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.75 16.01C17.51 16.69 16.34 17.31 15.8 17.39C15.31 17.46 14.69 17.49 14.01 17.27C13.6 17.14 13.07 16.96 12.39 16.67C9.54 15.44 7.68 12.56 7.54 12.37C7.4 12.18 6.38 10.83 6.38 9.43C6.38 8.03 7.11 7.34 7.37 7.05C7.63 6.76 7.94 6.69 8.13 6.69C8.32 6.69 8.51 6.69 8.68 6.7C8.86 6.71 9.09 6.63 9.33 7.2C9.57 7.77 10.14 9.18 10.21 9.32C10.28 9.46 10.33 9.63 10.24 9.82C10.15 10.01 10.1 10.13 9.96 10.29C9.82 10.45 9.67 10.65 9.54 10.77C9.4 10.91 9.25 11.06 9.42 11.35C9.59 11.64 10.16 12.57 11.01 13.33C12.1 14.3 13.02 14.61 13.31 14.75C13.6 14.89 13.77 14.87 13.94 14.68C14.11 14.49 14.66 13.84 14.85 13.55C15.04 13.26 15.23 13.31 15.5 13.41C15.77 13.51 17.2 14.21 17.49 14.36C17.78 14.51 17.97 14.58 18.04 14.7C18.11 14.82 18.11 15.33 17.75 16.01Z"/></svg>
+</a>
 
 <script src="js/script.js"></script>
 </body>

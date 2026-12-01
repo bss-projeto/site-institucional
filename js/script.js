@@ -1,4 +1,29 @@
-// ── Blog modal ──
+// ── Smart Hero Video Loading ──
+(function initHeroVideo() {
+  const video = document.getElementById('hero-video');
+  if (!video) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const saveData = Boolean(connection && connection.saveData);
+  const isDesktopViewport = window.innerWidth >= 768;
+
+  if (prefersReducedMotion || saveData || !isDesktopViewport) {
+    return;
+  }
+
+  const videoSrc = video.dataset.src;
+  if (!videoSrc) return;
+
+  const source = document.createElement('source');
+  source.src = videoSrc;
+  source.type = 'video/mp4';
+  video.appendChild(source);
+  video.load();
+  video.play().catch(() => {});
+})();
+
+// ── Blog Articles & Modal ──
 const blogArticles = {
   fundacoes: {
     category: 'Fundação e Equipamentos',
@@ -59,55 +84,79 @@ const blogModalSummary = document.querySelector('.blog-modal-summary');
 const blogModalBody = document.querySelector('.blog-modal-body');
 const closeBlogModalBtn = document.querySelector('.blog-modal-close');
 const blogModalBackdrop = document.querySelector('.blog-modal-backdrop');
+const blogModalCta = document.getElementById('blog-modal-cta');
 const blogGrid = document.getElementById('blog-grid');
 const contentSearchInput = document.getElementById('content-search-input');
 const contentSearchCount = document.getElementById('content-search-count');
 
+let lastFocusedElement = null;
+
+function selectNewsletterSubject() {
+  const assuntoSelect = document.getElementById('assunto');
+  const nomeInput = document.getElementById('nome');
+  if (assuntoSelect) {
+    assuntoSelect.value = 'Receber Conteúdo Técnico (Newsletter)';
+  }
+  if (nomeInput) {
+    setTimeout(() => nomeInput.focus(), 350);
+  }
+}
+
 function renderBlogCards() {
   if (!blogGrid) return;
 
-  const newsletterCard = document.createElement('div');
-  newsletterCard.className = 'post-card post-card-newsletter';
-  newsletterCard.dataset.searchText = newsletterCard.textContent.toLocaleLowerCase('pt-BR');
-  newsletterCard.style.background = 'rgba(232,97,26,.1)';
-  newsletterCard.style.borderLeft = '3px solid var(--accent)';
-  newsletterCard.innerHTML = `
-    <span class="post-tag" style="color:var(--accent2)">Newsletter</span>
-    <div class="post-title">Receba Conteúdo Técnico</div>
-    <p class="post-excerpt" style="margin-bottom:20px">Artigos, normas atualizadas e cases de projetos industriais diretamente no seu e-mail.</p>
-    <a class="btn-primary" href="#contato" style="font-size:14px;padding:12px 24px">Quero Receber</a>
-  `;
-
   Object.entries(blogArticles).forEach(([postId, article]) => {
-    const card = document.createElement('div');
+    const card = document.createElement('article');
     card.className = 'post-card';
     card.setAttribute('data-post-id', postId);
     card.dataset.searchText = `${article.category} ${article.title} ${article.summary}`.toLocaleLowerCase('pt-BR');
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
     card.innerHTML = `
-      <div class="post-title">${article.title}</div>
-      <p class="post-excerpt">${article.summary}</p>
+      <div>
+        <span class="post-tag">${article.category}</span>
+        <h3 class="post-title">${article.title}</h3>
+        <p class="post-excerpt">${article.summary}</p>
+      </div>
+      <span class="post-read-more">Ler artigo →</span>
     `;
 
-    card.addEventListener('click', () => openBlogModal(postId));
+    card.addEventListener('click', () => openBlogModal(postId, card));
     card.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
-        openBlogModal(postId);
+        openBlogModal(postId, card);
       }
     });
 
     blogGrid.appendChild(card);
   });
 
+  const newsletterCard = document.createElement('article');
+  newsletterCard.className = 'post-card post-card-newsletter';
+  newsletterCard.innerHTML = `
+    <div>
+      <span class="post-tag" style="color:var(--accent2)">Newsletter</span>
+      <h3 class="post-title">Receba Conteúdo Técnico</h3>
+      <p class="post-excerpt">Artigos, normas atualizadas e cases de projetos industriais diretamente no seu e-mail.</p>
+    </div>
+    <a class="btn-primary post-newsletter-btn" href="#contato" id="newsletter-cta">Quero Receber</a>
+  `;
+  newsletterCard.dataset.searchText = newsletterCard.textContent.toLocaleLowerCase('pt-BR');
+
+  const newsletterCta = newsletterCard.querySelector('#newsletter-cta');
+  if (newsletterCta) {
+    newsletterCta.addEventListener('click', selectNewsletterSubject);
+  }
+
   blogGrid.appendChild(newsletterCard);
 }
 
-function openBlogModal(postId) {
+function openBlogModal(postId, triggerEl) {
   const article = blogArticles[postId];
   if (!article) return;
 
+  lastFocusedElement = triggerEl || document.activeElement;
   blogModalBadge.textContent = article.category || 'Conteúdo Técnico';
   blogModalTitle.textContent = article.title;
   blogModalSummary.textContent = article.summary;
@@ -115,17 +164,24 @@ function openBlogModal(postId) {
   blogModal.classList.add('open');
   blogModal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
+  closeBlogModalBtn.focus();
 }
 
-function closeBlogModal() {
+function closeBlogModal(restoreFocus = true) {
   blogModal.classList.remove('open');
   blogModal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('modal-open');
+  if (restoreFocus && lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus();
+    lastFocusedElement = null;
+  }
 }
 
 renderBlogCards();
 
 function filterBlogCards() {
+  if (!blogGrid || !contentSearchInput || !contentSearchCount) return;
+
   const query = contentSearchInput.value.trim().toLocaleLowerCase('pt-BR');
   const cards = [...blogGrid.querySelectorAll('.post-card')];
   let visibleCards = 0;
@@ -153,16 +209,48 @@ function filterBlogCards() {
   }
 }
 
-contentSearchInput.addEventListener('input', filterBlogCards);
-filterBlogCards();
+if (contentSearchInput) {
+  contentSearchInput.addEventListener('input', filterBlogCards);
+  filterBlogCards();
+}
 
-// ── Case image viewer ──
+if (closeBlogModalBtn) {
+  closeBlogModalBtn.addEventListener('click', () => closeBlogModal(true));
+}
+if (blogModalBackdrop) {
+  blogModalBackdrop.addEventListener('click', () => closeBlogModal(true));
+}
+if (blogModalCta) {
+  blogModalCta.addEventListener('click', () => {
+    closeBlogModal(false);
+    const nomeInput = document.getElementById('nome');
+    if (nomeInput) {
+      setTimeout(() => nomeInput.focus(), 350);
+    }
+  });
+}
+
+// ── Market Cards Full Click Delegation ──
+document.querySelectorAll('.market-card').forEach(card => {
+  card.addEventListener('click', (event) => {
+    const link = card.querySelector('.market-link');
+    if (!link || event.target === link) return;
+    link.click();
+  });
+});
+
+// ── Case Image Viewer ──
 const caseImageModal = document.getElementById('case-image-modal');
-const caseImageModalContent = caseImageModal.querySelector('.case-image-modal-content');
-const caseImageModalClose = caseImageModal.querySelector('.case-image-modal-close');
+const caseImageModalContent = caseImageModal ? caseImageModal.querySelector('.case-image-modal-content') : null;
+const caseImageModalClose = caseImageModal ? caseImageModal.querySelector('.case-image-modal-close') : null;
 
-function openCaseImage(button) {
-  const image = button.closest('.case-card').querySelector('.case-image');
+function openCaseImage(cardOrButton) {
+  if (!caseImageModal || !caseImageModalContent || !caseImageModalClose) return;
+  const card = cardOrButton.closest('.case-card') || cardOrButton;
+  const image = card.querySelector('.case-image');
+  if (!image) return;
+
+  lastFocusedElement = cardOrButton;
   caseImageModalContent.src = image.src;
   caseImageModalContent.alt = image.alt;
   caseImageModal.classList.add('open');
@@ -172,25 +260,38 @@ function openCaseImage(button) {
 }
 
 function closeCaseImage() {
+  if (!caseImageModal || !caseImageModalContent) return;
   caseImageModal.classList.remove('open');
   caseImageModal.setAttribute('aria-hidden', 'true');
   caseImageModalContent.src = '';
   document.body.classList.remove('modal-open');
+  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus();
+    lastFocusedElement = null;
+  }
 }
 
-document.querySelectorAll('.case-arrow').forEach(button => {
-  button.addEventListener('click', () => openCaseImage(button));
+document.querySelectorAll('.case-card').forEach(card => {
+  card.addEventListener('click', (event) => {
+    const button = card.querySelector('.case-arrow');
+    openCaseImage(event.target.closest('.case-arrow') || button || card);
+  });
 });
-caseImageModalClose.addEventListener('click', closeCaseImage);
-caseImageModal.querySelector('[data-close-case-image]').addEventListener('click', closeCaseImage);
 
-closeBlogModalBtn.addEventListener('click', closeBlogModal);
-blogModalBackdrop.addEventListener('click', closeBlogModal);
+if (caseImageModalClose) {
+  caseImageModalClose.addEventListener('click', closeCaseImage);
+}
+if (caseImageModal) {
+  const backdrop = caseImageModal.querySelector('[data-close-case-image]');
+  if (backdrop) backdrop.addEventListener('click', closeCaseImage);
+}
+
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && blogModal.classList.contains('open')) {
-    closeBlogModal();
+  if (event.key !== 'Escape') return;
+  if (blogModal && blogModal.classList.contains('open')) {
+    closeBlogModal(true);
   }
-  if (event.key === 'Escape' && caseImageModal.classList.contains('open')) {
+  if (caseImageModal && caseImageModal.classList.contains('open')) {
     closeCaseImage();
   }
 });
@@ -205,7 +306,6 @@ const contactInfo = {
   facebook: 'https://www.facebook.com/bssprojetos'
 };
 
-// Populate contact links
 function populateContactLinks() {
   document.querySelectorAll('[data-contact-href]').forEach(el => {
     const key = el.dataset.contactHref;
@@ -217,7 +317,7 @@ function populateContactLinks() {
       el.href = contactInfo[key];
     }
   });
-  
+
   document.querySelectorAll('[data-contact-text]').forEach(el => {
     const key = el.dataset.contactText;
     if (key === 'email') {
@@ -228,163 +328,198 @@ function populateContactLinks() {
   });
 }
 
-// ── Mobile menu ──
-  const btn = document.getElementById('menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  btn.addEventListener('click', () => menu.classList.toggle('open'));
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+// ── Mobile Menu ──
+const menuBtn = document.getElementById('menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
 
-  // ── Counter animation ──
-  function animateCount(el) {
-    const target = parseInt(el.dataset.target);
-    const prefix = el.dataset.prefix || '';
-    const suffix = el.dataset.suffix || '';
-    const duration = 2000;
-    const step = target / (duration / 16);
-    let current = 0;
-    const timer = setInterval(() => {
-      current = Math.min(current + step, target);
-      el.textContent = prefix + Math.floor(current).toLocaleString('pt-BR') + suffix;
-      if (current >= target) clearInterval(timer);
-    }, 16);
-  }
-
-  // ── Scroll reveal ──
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        observer.unobserve(e.target);
-      }
+if (menuBtn && mobileMenu) {
+  menuBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
     });
-  }, { threshold: 0.12 });
-  reveals.forEach(r => observer.observe(r));
-
-  // ── Counter trigger ──
-  const counters = document.querySelectorAll('[data-target]');
-  const cObserver = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        animateCount(e.target);
-        cObserver.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.5 });
-  counters.forEach(c => cObserver.observe(c));
-
-  // ── Clients tabs ──
-
-  const clients = [
-    { src: './assets/img/logos/vittia-grupo.png', alt: 'Vittia' },
-    { src: './assets/img/logos/upl_final.png', alt: 'UPL' },
-    { src: './assets/img/logos/engetrad_final.png', alt: 'Grupo C' },
-    { src: './assets/img/logos/habiarte_final.png', alt: 'Habiarte' },
-    { src: './assets/img/logos/uberpostos_final.png', alt: 'Uberpostos' },
-    { src: './assets/img/logos/atvos_final.png', alt: 'ATVOS' },
-    { src: './assets/img/logos/guabi_final.png', alt: 'Guabi' },
-    { src: './assets/img/logos/alfa_final.png', alt: 'Alfa' },
-    { src: './assets/img/logos/alta mgiana_final.png', alt: 'Alta MGIANA' },
-    { src: './assets/img/logos/bp_bioenergy_final.png', alt: 'BP Bioenergy' },
-    { src: './assets/img/logos/global_mix_final.png', alt: 'Global Mix' },
-    { src: './assets/img/logos/increabase_final.png', alt: 'Increabase' },
-    { src: './assets/img/logos/laminacao_sao_joaquim_final.png', alt: 'Laminação São Joaquim' },
-    { src: './assets/img/logos/Logo_Tereos_2016_final.png', alt: 'Tereos' },
-    { src: './assets/img/logos/marcato_final.png', alt: 'Marcato' },
-    { src: './assets/img/logos/minerva_final.png', alt: 'Minerva' },
-    { src: './assets/img/logos/realquimica_logo_final.png', alt: 'Realquímica' },
-    { src: './assets/img/logos/scala_final.png', alt: 'Scala' },
-    { src: './assets/img/logos/sodru_final.png', alt: 'Sodru' },
-    { src: './assets/img/logos/usina Cerradão_final.png', alt: 'Usina Cerradão' },
-    { src: './assets/img/logos/__final.png', alt: 'Garra Fundição' },
-    { src: './assets/img/logos/taten-engenharia_final.png', alt: 'Taten Engenharia' },
-    { src: './assets/img/logos/smi_final.png', alt: 'SMI' },
-    { src: './assets/img/logos/sso energy_final.png', alt: 'SSO Energy' },
-    { src: './assets/img/logos/solocon_final.png', alt: 'Solocon' },
-    { src: './assets/img/logos/am_braga_final.png', alt: 'AM Braga' },
-    { src: './assets/img/logos/apicetec_final.png', alt: 'Apicetec' },
-    { src: './assets/img/logos/as_engenharia_final.png', alt: 'AS Engenharia' },
-    { src: './assets/img/logos/base_quimica_final.png', alt: 'Base Química' },
-    { src: './assets/img/logos/rezende_final.png', alt: 'Rezende' },
-    { src: './assets/img/logos/hda_lemos_final.png', alt: 'HDA Lemos' },
-    { src: './assets/img/logos/aj_engenharia_final.png', alt: 'AJ Engenharia' }
-  ];
-
-const grid = document.getElementById('clients-grid');
-
-clients.forEach(({ src, alt }) => {
-  const div = document.createElement('div');
-  div.className = 'client-logo';
-
-  const img = document.createElement('img');
-  img.src = src;
-  img.alt = alt;
-  img.loading = 'lazy';
-
-  div.appendChild(img);
-  grid.appendChild(div);
-});
- 
-  async function submitForm(e) {
-  e.preventDefault();
-
-  const form = e.target;
-  const btn = form.querySelector('.form-submit');
-
-  const nome = form.querySelector('#nome').value.trim();
-  const empresa = form.querySelector('#empresa').value.trim();
-  const telefone = form.querySelector('#telefone').value.trim();
-  const email = form.querySelector('#email').value.trim();
-  const mensagem = form.querySelector('#mensagem').value.trim();
-
-  btn.disabled = true;
-  btn.textContent = 'Enviando...';
-
-  try {
-    const response = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        access_key: '4835277f-fdc1-496d-a4f6-c7ec81482531',
-        subject: 'Novo contato pelo formulário do site - BSS Projetos',
-        from_name: nome || 'Site BSS Projetos',
-        nome,
-        empresa,
-        telefone,
-        email,
-        mensagem
-      })
-    });
-
-    const result = await response.json();
-
-    if (result.success) {
-      btn.textContent = '✓ Mensagem Enviada';
-      btn.style.background = '#25a244';
-      form.reset();
-    } else {
-      throw new Error(result.message || 'Erro ao enviar');
-    }
-  } catch (err) {
-    btn.textContent = '✗ Erro, tente novamente';
-    btn.style.background = '#c0392b';
-    console.error(err);
-  }
-
-  setTimeout(() => {
-    btn.disabled = false;
-    btn.textContent = 'Solicitar Proposta →';
-    btn.style.background = '';
-  }, 3000);
+  });
 }
 
-  // ── Nav scroll effect ──
-  window.addEventListener('scroll', () => {
-    const nav = document.getElementById('main-nav');
-    nav.style.background = window.scrollY > 60
-      ? 'rgba(255, 255, 255, 0.72)'
-      : '#ffffff';
-  });
+// ── Counter Animation ──
+function animateCount(el) {
+  const target = parseInt(el.dataset.target, 10);
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  const step = target / (duration / 16);
+  let current = 0;
 
-  // ── Initialize contact info ──
-  populateContactLinks();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = prefix + target.toLocaleString('pt-BR') + suffix;
+    return;
+  }
+
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = prefix + Math.floor(current).toLocaleString('pt-BR') + suffix;
+    if (current >= target) clearInterval(timer);
+  }, 16);
+}
+
+// ── Scroll Reveal ──
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(r => revealObserver.observe(r));
+
+// ── Counter Trigger ──
+const counters = document.querySelectorAll('[data-target]');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCount(entry.target);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => counterObserver.observe(c));
+
+// ── Clients Grid ──
+const clients = [
+  { src: './assets/img/logos/vittia-grupo.png', alt: 'Grupo Vittia' },
+  { src: './assets/img/logos/upl_final.png', alt: 'UPL' },
+  { src: './assets/img/logos/engetrad_final.png', alt: 'Engetrad Comercial e Construtora' },
+  { src: './assets/img/logos/habiarte_final.png', alt: 'Habiarte' },
+  { src: './assets/img/logos/uberpostos_final.png', alt: 'Uberpostos' },
+  { src: './assets/img/logos/atvos_final.png', alt: 'ATVOS' },
+  { src: './assets/img/logos/guabi_final.png', alt: 'Guabi' },
+  { src: './assets/img/logos/alfa_final.png', alt: 'Alfa' },
+  { src: './assets/img/logos/alta_mogiana_final.png', alt: 'Usina Alta Mogiana' },
+  { src: './assets/img/logos/bp_bioenergy_final.png', alt: 'BP Bioenergy' },
+  { src: './assets/img/logos/global_mix_final.png', alt: 'Global Mix' },
+  { src: './assets/img/logos/increabase_final.png', alt: 'Increabase' },
+  { src: './assets/img/logos/laminacao_sao_joaquim_final.png', alt: 'Laminação São Joaquim' },
+  { src: './assets/img/logos/Logo_Tereos_2016_final.png', alt: 'Tereos' },
+  { src: './assets/img/logos/marcato_final.png', alt: 'Marcato' },
+  { src: './assets/img/logos/minerva_final.png', alt: 'Minerva' },
+  { src: './assets/img/logos/realquimica_logo_final.png', alt: 'Realquímica' },
+  { src: './assets/img/logos/scala_final.png', alt: 'Scala' },
+  { src: './assets/img/logos/sodru_final.png', alt: 'Sodru' },
+  { src: './assets/img/logos/usina_cerradao_final.png', alt: 'Usina Cerradão' },
+  { src: './assets/img/logos/garra_fundicao_final.png', alt: 'Garra Fundição' },
+  { src: './assets/img/logos/taten-engenharia_final.png', alt: 'Taten Engenharia' },
+  { src: './assets/img/logos/smi_final.png', alt: 'SMI' },
+  { src: './assets/img/logos/sso_energy_final.png', alt: 'SSO Energy' },
+  { src: './assets/img/logos/solocon_final.png', alt: 'Solocon' },
+  { src: './assets/img/logos/am_braga_final.png', alt: 'AM Braga' },
+  { src: './assets/img/logos/apicetec_final.png', alt: 'Apicetec' },
+  { src: './assets/img/logos/as_engenharia_final.png', alt: 'AS Engenharia' },
+  { src: './assets/img/logos/base_quimica_final.png', alt: 'Base Química' },
+  { src: './assets/img/logos/rezende_final.png', alt: 'Rezende' },
+  { src: './assets/img/logos/hda_lemos_final.png', alt: 'HDA Lemos' },
+  { src: './assets/img/logos/aj_engenharia_final.png', alt: 'AJ Engenharia' }
+];
+
+const clientsGrid = document.getElementById('clients-grid');
+if (clientsGrid) {
+  clients.forEach(({ src, alt }) => {
+    const div = document.createElement('div');
+    div.className = 'client-logo';
+
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = alt;
+    img.loading = 'lazy';
+
+    div.appendChild(img);
+    clientsGrid.appendChild(div);
+  });
+}
+
+// ── Contact Form ──
+const contactForm = document.getElementById('contact-form');
+const formStatus = document.getElementById('form-status');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const btn = contactForm.querySelector('.form-submit');
+    const botcheck = contactForm.querySelector('[name="botcheck"]');
+    if (botcheck && botcheck.checked) return;
+
+    const nome = contactForm.querySelector('#nome').value.trim();
+    const empresa = contactForm.querySelector('#empresa').value.trim();
+    const telefone = contactForm.querySelector('#telefone').value.trim();
+    const email = contactForm.querySelector('#email').value.trim();
+    const assunto = contactForm.querySelector('#assunto').value;
+    const mensagem = contactForm.querySelector('#mensagem').value.trim();
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+    if (formStatus) {
+      formStatus.hidden = true;
+      formStatus.className = 'form-status';
+      formStatus.textContent = '';
+    }
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_key: '4835277f-fdc1-496d-a4f6-c7ec81482531',
+          subject: `[Site BSS Projetos] ${assunto} - ${empresa}`,
+          from_name: nome || 'Site BSS Projetos',
+          nome,
+          empresa,
+          telefone,
+          email,
+          assunto,
+          mensagem
+        })
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        if (formStatus) {
+          formStatus.textContent = 'Recebemos sua solicitação com sucesso. Nossa equipe técnica retornará em breve.';
+          formStatus.classList.add('is-success');
+          formStatus.hidden = false;
+        }
+        contactForm.reset();
+      } else {
+        throw new Error(result.message || 'Erro ao enviar');
+      }
+    } catch (err) {
+      if (formStatus) {
+        formStatus.textContent = 'Não foi possível enviar o formulário agora. Por favor, tente novamente ou fale diretamente pelo WhatsApp / e-mail.';
+        formStatus.classList.add('is-error');
+        formStatus.hidden = false;
+      }
+      console.error(err);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Solicitar Proposta →';
+    }
+  });
+}
+
+// ── Nav Scroll Effect ──
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('main-nav');
+  if (!nav) return;
+  nav.style.background = window.scrollY > 60
+    ? 'rgba(255, 255, 255, 0.92)'
+    : '#ffffff';
+}, { passive: true });
+
+// ── Initialize Contact Info ──
+populateContactLinks();
