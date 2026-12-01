@@ -523,3 +523,153 @@ window.addEventListener('scroll', () => {
 
 // ── Initialize Contact Info ──
 populateContactLinks();
+
+// ── Holiday Topbar & Hero Particles ──
+(function initHolidayExperience() {
+  const holidayBar = document.getElementById('holiday-bar');
+  const holidayBarClose = document.getElementById('holiday-bar-close');
+  const STORAGE_KEY = 'bss_holiday_bar_closed';
+
+  if (holidayBar) {
+    try {
+      if (sessionStorage.getItem(STORAGE_KEY) === '1') {
+        holidayBar.hidden = true;
+      }
+    } catch (_) {}
+
+    if (holidayBarClose) {
+      holidayBarClose.addEventListener('click', () => {
+        holidayBar.hidden = true;
+        try {
+          sessionStorage.setItem(STORAGE_KEY, '1');
+        } catch (_) {}
+      });
+    }
+  }
+
+  const canvas = document.getElementById('holiday-snow');
+  const hero = document.getElementById('inicio');
+  if (!canvas || !hero) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let particles = [];
+  let rafId = null;
+  let isHeroVisible = true;
+  let tick = 0;
+
+  function buildParticles() {
+    const count = window.innerWidth < 768 ? 28 : 54;
+    particles = Array.from({ length: count }, (_, idx) => {
+      const isFlake = idx % 2 === 0;
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: isFlake ? 5 + Math.random() * 6 : 1.4 + Math.random() * 2.2,
+        vy: isFlake ? 0.45 + Math.random() * 0.7 : 0.35 + Math.random() * 0.65,
+        vx: (Math.random() - 0.5) * 0.35,
+        swayAmp: 0.25 + Math.random() * 0.45,
+        phase: Math.random() * Math.PI * 2,
+        rotation: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.014,
+        alpha: isFlake ? 0.32 + Math.random() * 0.42 : 0.25 + Math.random() * 0.4,
+        isFlake,
+        gold: idx % 5 === 0
+      };
+    });
+  }
+
+  function drawSnowflake(p) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rotation);
+    ctx.strokeStyle = p.gold
+      ? `rgba(255, 228, 170, ${p.alpha})`
+      : `rgba(255, 255, 255, ${p.alpha})`;
+    ctx.lineWidth = Math.max(1, p.r * 0.14);
+    ctx.lineCap = 'round';
+
+    const arm = p.r;
+    const branch = arm * 0.36;
+    for (let i = 0; i < 6; i++) {
+      ctx.rotate(Math.PI / 3);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -arm);
+      ctx.moveTo(0, -arm * 0.58);
+      ctx.lineTo(-branch * 0.6, -arm * 0.78);
+      ctx.moveTo(0, -arm * 0.58);
+      ctx.lineTo(branch * 0.6, -arm * 0.78);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function resize() {
+    const rect = hero.getBoundingClientRect();
+    width = Math.max(1, Math.floor(rect.width));
+    height = Math.max(1, Math.floor(rect.height));
+    canvas.width = width;
+    canvas.height = height;
+    buildParticles();
+  }
+
+  function step() {
+    if (!isHeroVisible || document.hidden) {
+      rafId = null;
+      return;
+    }
+
+    tick += 0.015;
+    ctx.clearRect(0, 0, width, height);
+    for (const p of particles) {
+      p.x += p.vx + Math.sin(tick + p.phase) * p.swayAmp;
+      p.y += p.vy;
+      p.rotation += p.spin;
+
+      if (p.y > height + 14) {
+        p.y = -14;
+        p.x = Math.random() * width;
+      }
+      if (p.x > width + 14) p.x = -14;
+      if (p.x < -14) p.x = width + 14;
+
+      if (p.isFlake) {
+        drawSnowflake(p);
+      } else {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.gold
+          ? `rgba(255, 182, 0, ${p.alpha})`
+          : `rgba(255, 255, 255, ${p.alpha * 0.85})`;
+        ctx.fill();
+      }
+    }
+
+    rafId = requestAnimationFrame(step);
+  }
+
+  function start() {
+    if (!rafId && isHeroVisible && !document.hidden) {
+      rafId = requestAnimationFrame(step);
+    }
+  }
+
+  resize();
+  start();
+
+  window.addEventListener('resize', resize, { passive: true });
+  document.addEventListener('visibilitychange', start);
+
+  if ('IntersectionObserver' in window) {
+    const heroObserver = new IntersectionObserver((entries) => {
+      isHeroVisible = Boolean(entries[0] && entries[0].isIntersecting);
+      if (isHeroVisible) start();
+    }, { threshold: 0.05 });
+    heroObserver.observe(hero);
+  }
+})();
